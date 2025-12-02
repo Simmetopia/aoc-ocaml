@@ -1,4 +1,4 @@
-(lang dune 2.7)
+(lang dune 3.2)
 (name aoc)
 (generate_opam_files true)
 (package
@@ -6,7 +6,8 @@
   (depends
     cohttp-lwt-unix
     lwt_ssl
-    re
+    re2
+    core
     ppx_expect
   )
 )

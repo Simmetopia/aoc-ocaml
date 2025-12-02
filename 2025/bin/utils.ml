@@ -28,6 +28,7 @@ let download_input day fn =
   let url =
     Printf.sprintf "https://adventofcode.com/%d/day/%s/input" year day
   in
+  print_endline (get_token ()) ;
   let token = get_token () in
   let headers = Header.init () in
   let headers = Header.add headers "Cookie" ("session=" ^ token) in
