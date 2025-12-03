@@ -23,7 +23,6 @@ module M = struct
 let is_repeating n =
   let s = Int.to_string n in
   let len = String.length s in
-  (* Try all possible pattern lengths from 1 to len/2 *)
   let rec check_pattern pattern_len =
     if pattern_len > len / 2 then false
     else if len % pattern_len <> 0 then check_pattern (pattern_len + 1)
