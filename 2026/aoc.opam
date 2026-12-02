@@ -2,12 +2,12 @@
 opam-version: "2.0"
 synopsis: "Advent of Code 2026 in OCaml"
 depends: [
-  "dune" {>= "3.2"}
-  "ocaml" {>= "5.3"}
+  "dune" {>= "3.25"}
+  "ocaml" {>= "5.5.2"}
   "base"
-  "cohttp-lwt-unix"
   "core"
-  "lwt_ssl"
+  "eio_main"
+  "https-eio" {>= "0.1.1"}
   "ppx_expect"
   "re"
   "re2"
@@ -28,3 +28,4 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+x-maintenance-intent: ["(latest)"]

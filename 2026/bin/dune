@@ -1,4 +1,8 @@
 (executable
  (public_name aoc)
  (name main)
- (libraries cohttp-lwt-unix lwt_ssl aoc))
+ (libraries aoc eio_main https-eio))
+
+(install
+ (section bin)
+ (files (main.exe as day)))

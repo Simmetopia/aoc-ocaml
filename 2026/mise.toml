@@ -1,2 +1,10 @@
 [tools]
-opam = "2.5.2"
+opam = "2.6.1"
+
+[env]
+OPAMROOT = "{{config_root}}/.opam-root"
+_.path = ["{{config_root}}/_opam/bin"]
+
+[tasks.editor]
+description = "Install OCaml LSP and ocamlformat in the local switch"
+run = "opam install --switch=. --yes ocaml-lsp-server ocamlformat.0.30.0"

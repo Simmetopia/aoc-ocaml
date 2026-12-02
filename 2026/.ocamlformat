@@ -1,3 +1,4 @@
+version = 0.30.0
 profile = ocamlformat
 break-cases = fit
 margin = 77
