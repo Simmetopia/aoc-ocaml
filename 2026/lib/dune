@@ -1,0 +1,6 @@
+(library
+ (name aoc)
+ (inline_tests)
+ (libraries base core re re2 stdio str unix)
+ (preprocess
+  (pps ppx_expect)))

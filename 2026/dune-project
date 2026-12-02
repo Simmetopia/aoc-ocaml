@@ -1,0 +1,16 @@
+(lang dune 3.2)
+(name aoc)
+(generate_opam_files true)
+(package
+ (name aoc)
+ (synopsis "Advent of Code 2026 in OCaml")
+ (depends
+  (ocaml (>= 5.3))
+  base
+  cohttp-lwt-unix
+  core
+  lwt_ssl
+  ppx_expect
+  re
+  re2
+  stdio))
