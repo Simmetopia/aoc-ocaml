@@ -3,36 +3,46 @@ defmodule Aoc2026.DayTest do
 
   alias Aoc2026.Day
 
-  test "registry exposes the implemented days in order" do
-    assert Day.numbers() == [1, 2, 3]
-  end
+  defmodule CountingDay do
+    @behaviour Aoc2026.Day
 
-  test "get/1 resolves an implemented day" do
-    assert Day.get(1) == {:ok, Aoc2026.Days.Day1}
-    assert Day.get(3) == {:ok, Aoc2026.Days.Day3}
-  end
-
-  test "get/1 rejects an unimplemented day" do
-    assert Day.get(4) == :error
-  end
-
-  test "solve/2 parses the input once and returns both parts" do
-    defmodule Doubling do
-      @behaviour Aoc2026.Day
-
-      def title, do: "Doubling"
-      def parse(input), do: String.to_integer(String.trim(input))
-      def part1(value), do: value * 2
-      def part2(value), do: value * 3
+    @impl true
+    def parse(input) do
+      send(self(), :parsed)
+      String.to_integer(String.trim(input))
     end
 
-    assert Day.solve(Doubling, "21\n") == %{part1: 42, part2: 63}
+    @impl true
+    def part1(value), do: value * 2
+
+    @impl true
+    def part2(value), do: value * 3
   end
 
-  test "days carry no embedded examples" do
-    refute {:example, 0} in Day.behaviour_info(:callbacks)
+  test "module/1 resolves a day by name" do
+    assert Day.module(1) == {:ok, Aoc2026.Day1}
+    assert Day.module(12) == {:ok, Aoc2026.Day12}
+  end
 
-    for {_day, module} <- Day.all() do
+  test "module/1 reports a day without a module" do
+    assert Day.module(13) == {:error, "Day 13 is not implemented"}
+  end
+
+  test "solve/3 runs both parts or a single part" do
+    assert Day.solve(Aoc2026.Day2, "obbvb\n", :both) == [{1, 16}, {2, 25}]
+    assert Day.solve(Aoc2026.Day2, "obbvb\n", 1) == [{1, 16}]
+    assert Day.solve(Aoc2026.Day2, "obbvb\n", 2) == [{2, 25}]
+  end
+
+  test "solve/3 parses the input once for both parts" do
+    assert Day.solve(CountingDay, "21\n", :both) == [{1, 42}, {2, 63}]
+    assert_received :parsed
+    refute_received :parsed
+  end
+
+  test "day modules carry no embedded examples" do
+    for day <- 1..12 do
+      {:ok, module} = Day.module(day)
       refute function_exported?(module, :example, 0)
     end
   end

@@ -1,4 +1,4 @@
-defmodule Aoc2026.Days.Day1 do
+defmodule Aoc2026.Day1 do
   @moduledoc """
   Day 1: the three most (part 1) and least (part 2) frequent IDs.
 
@@ -8,10 +8,10 @@ defmodule Aoc2026.Days.Day1 do
 
   @behaviour Aoc2026.Day
 
-  @impl true
-  def title, do: "Day 1"
+  @type t :: [integer()]
 
   @impl true
+  @spec parse(String.t()) :: t()
   def parse(input) do
     input
     |> String.split("\n")

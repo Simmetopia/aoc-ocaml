@@ -1,4 +1,4 @@
-defmodule Aoc2026.Days.Day2 do
+defmodule Aoc2026.Day2 do
   @moduledoc """
   Day 2: colour-ring reduction.
 
@@ -9,14 +9,14 @@ defmodule Aoc2026.Days.Day2 do
 
   @behaviour Aoc2026.Day
 
+  @type t :: String.t()
+
   @ring "roygbv"
   @ring_size 6
   @sort_order "rvbgyo"
 
   @impl true
-  def title, do: "Day 2"
-
-  @impl true
+  @spec parse(String.t()) :: t()
   def parse(input), do: String.trim(input)
 
   @impl true

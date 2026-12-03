@@ -1,4 +1,4 @@
-defmodule Aoc2026.Days.Day3 do
+defmodule Aoc2026.Day3 do
   @moduledoc """
   Day 3: squares in a `#` grid.
 
@@ -8,10 +8,14 @@ defmodule Aoc2026.Days.Day3 do
 
   @behaviour Aoc2026.Day
 
-  @impl true
-  def title, do: "Day 3"
+  @type t :: %{
+          rows: non_neg_integer(),
+          columns: non_neg_integer(),
+          cells: MapSet.t({non_neg_integer(), non_neg_integer()})
+        }
 
   @impl true
+  @spec parse(String.t()) :: t()
   def parse(input) do
     lines = input |> String.split("\n") |> Enum.map(&String.trim_trailing(&1, "\r"))
     lines = drop_trailing_blank(lines)
