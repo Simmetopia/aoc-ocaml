@@ -1,107 +1,110 @@
 # Advent of Code 2026 in Elixir
 
-An Elixir port of the OCaml project in `../2026` and the C++ project in
-`../2026-cpp`. Same day-by-day answers, same `inputs/N.in` cache and `.session`
-download flow, plus `.vscode/tasks.json` tasks that Neovim's
-[overseer](https://github.com/stevearc/overseer.nvim) can run directly.
+The Elixir sibling of `../2026` (OCaml) and `../2026-cpp`. Same puzzles, same
+`inputs/<day>.in` cache and `.session` download, built around a test-first
+loop: solve against the puzzle's example in a test, then run the real input.
 
-No Hex dependencies: downloads use OTP's built-in `:httpc` and `:ssl`, so
-`mix test` and `mix escript.build` work offline.
+No Hex dependencies — downloads use OTP's `:httpc`/`:ssl`. Needs Elixir 1.15+
+on OTP 25+.
 
-## Requirements
+## The loop
 
-- Elixir 1.15+ on Erlang/OTP 25+ (OTP supplies the CA certificates)
+Every day already has two files:
 
-## Run
-
-```sh
-mix escript.build          # produces ./aoc
-./aoc 1                    # run day 1 (downloads the input if not cached)
-./aoc fetch 3              # download/refresh day 3's input without running
-./aoc all                  # run every implemented day with a cached input
-./aoc list                 # show which inputs are cached
-./aoc clean 3              # delete day 3's cached input
+```
+lib/aoc2026/day4.ex          # your solution
+test/aoc2026/day4_test.exs   # the puzzle example and expected answers
 ```
 
-Add `--time` for per-part timings, or `--refresh` to re-download before
-running. Running a day always uses the cached or freshly downloaded puzzle
-input. Days 1-3 are implemented; `all` covers the implemented days while
-`list`/`fetch`/`clean` work for days 1-12.
+1. Open `day4.ex` and `day4_test.exs` side by side.
+2. In `day4.ex`, set `@type t` to your parsed shape, write `parse/1` from the
+   raw input string, then `part1/1` and `part2/1` taking a `t`.
+3. In the test, paste the example into `@example`, remove `@tag :skip` from the
+   part you're on, and put the expected answer in `part1(@example) == ...`.
+4. Run **AoC: Test at Cursor** on that test until it's green.
+5. Run **AoC: Run Current Day** for the real answer.
 
-`mix aoc ...` accepts the same arguments inside a checkout, without building
-the escript:
+```elixir
+defmodule Aoc2026.Day4 do
+  @behaviour Aoc2026.Day
 
-```sh
-mix aoc 1
-mix aoc all --time
+  @type t :: [integer()]
+
+  @impl true
+  @spec parse(String.t()) :: t()
+  def parse(input), do: input |> String.split("\n", trim: true) |> Enum.map(&String.to_integer/1)
+
+  @impl true
+  def part1(numbers), do: Enum.sum(numbers)
+
+  @impl true
+  def part2(numbers), do: Enum.max(numbers)
+end
 ```
 
-## Inputs and caching
+```elixir
+defmodule Aoc2026.Day4Test do
+  use Aoc2026.DayCase, day: Aoc2026.Day4
 
-The runner looks for `inputs/<day>.in`. If it is missing, it reads the session
-cookie from `.session` and the year from `.year`, downloads
-`https://adventofcode.com/<year>/day/<day>/input` with a 15 second timeout, and
-writes the cache atomically. `.session` and `inputs/*.in` are Git-ignored.
+  @example """
+  1
+  2
+  3
+  """
 
-Copy your cookie into `.session` (the sibling projects use the same file):
+  test "part 1", do: assert(part1(@example) == 6)
+  test "part 2", do: assert(part2(@example) == 3)
+end
+```
+
+`use Aoc2026.DayCase, day: ...` aliases the day and gives the test `part1/1`
+and `part2/1`, which parse the raw input and solve that part. Test the parser
+directly with `Day4.parse(...)` when it helps. Examples stay in tests; the day
+module only ever runs against the real input.
+
+## Running the real input
+
+```sh
+mix aoc 4              # both parts
+mix aoc 4 1            # part 1 only
+mix aoc day4_test 2    # file names work too (editor tasks pass these)
+mix aoc 4 --refresh    # download the input again
+```
+
+The first run of a day downloads
+`https://adventofcode.com/<.year>/day/<day>/input` with the cookie in
+`.session` (15 second timeout) and caches it in `inputs/<day>.in`. Put your
+cookie there once — the sibling projects use the same file:
 
 ```sh
 cp ../2026-cpp/.session .session
 ```
 
-## Adding a day
+`.session` and `inputs/*.in` are Git-ignored.
 
-Each `lib/aoc/days/dayNN.ex` implements the `Aoc2026.Day` behaviour:
+## Overseer / VS Code tasks
 
-```elixir
-defmodule Aoc2026.Days.Day4 do
-  @behaviour Aoc2026.Day
+`.vscode/tasks.json` works from VS Code and from Neovim's
+[overseer](https://github.com/stevearc/overseer.nvim) (`<leader>orr`). Tasks
+run in `2026-elixir/` whichever directory Neovim was started in.
 
-  def title, do: "Day 4"
-  def parse(input), do: String.split(input, "\n", trim: true)
-  def part1(lines), do: length(lines)
-  def part2(lines), do: length(lines)
-end
-```
-
-Register it in `@days` in `lib/aoc/day.ex`, then run `./aoc 4`. Puzzle
-examples belong in `test/aoc2026/days/day4_test.exs`, never in the day
-module: production code only ever runs against the downloaded input.
-
-## VS Code tasks and overseer
-
-Open `2026-elixir/` as the workspace (or run Neovim from it) and the tasks in
-`.vscode/tasks.json` are available. In VS Code: **Terminal → Run Task**. In
-Neovim, overseer's `vscode` provider reads the same file: `<leader>orr`
-(`:OverseerRun`) lists **Run AoC Program**, **AoC: Fetch Input**,
-**AoC: Run Tests**, **AoC: Test Current Day File**, **AoC: Run All Cached
-Days**, **AoC: List Cached Inputs**, and **AoC: Run Current Day File**. The
-day tasks wake a picker where the task uses `${input:day}`.
-
-The tasks depend on **AoC: Build** (`mix escript.build`), so the escript is
-rebuilt before every run.
+| Task | What it runs |
+|---|---|
+| **AoC: Test at Cursor** | `mix test <file>:<line>` — put the cursor on a `test` |
+| **AoC: Test Current Day** | the current day's test file, from either split |
+| **AoC: Run Current Day** | `mix aoc <current file> <part>` — asks both / 1 / 2 |
+| **AoC: Run Day (pick)** | `mix aoc <day> <part>` — asks for the day |
+| **AoC: Refresh Input (pick)** | `mix aoc <day> --refresh` |
 
 ## Layout
 
 ```
-2026-elixir/
-  mix.exs
-  .year                    # 2026
-  .session                 # AoC cookie (git-ignored)
-  .vscode/tasks.json       # VS Code tasks, reused by overseer
-  inputs/N.in              # cached puzzle inputs (git-ignored)
-  lib/
-    aoc/cli.ex             # escript + mix task entry point
-    aoc/day.ex             # behaviour and day registry
-    aoc/inputs.ex          # project root, input cache, cookie download
-    aoc/days/dayNN.ex      # one module per day
-    mix/tasks/aoc.ex       # `mix aoc`
-  test/                    # ExUnit: puzzle examples, cache, CLI
+lib/aoc2026/day.ex        # the Day behaviour; resolves Aoc2026.Day<N> by name
+lib/aoc2026/input.ex      # inputs/<day>.in cache + .session download
+lib/aoc2026/dayN.ex       # one module per day
+lib/mix/tasks/aoc.ex      # mix aoc
+test/support/day_case.ex  # use Aoc2026.DayCase, day: ...
+test/aoc2026/dayN_test.exs
 ```
 
-## Tests
-
-```sh
-mix test
-mix format --check-formatted
-```
+Run everything with `mix test`; unsolved days show up as skipped.

@@ -24,7 +24,6 @@ aoc_2026-*.tar
 
 
 # AoC
-/aoc
 /.session
 /inputs/*.in
 /inputs/.aoc-*.tmp

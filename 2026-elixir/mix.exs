@@ -8,7 +8,6 @@ defmodule Aoc2026.MixProject do
       elixir: "~> 1.15",
       start_permanent: Mix.env() == :prod,
       elixirc_paths: elixirc_paths(Mix.env()),
-      escript: escript(),
       deps: deps()
     ]
   end
@@ -22,14 +21,7 @@ defmodule Aoc2026.MixProject do
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_env), do: ["lib"]
 
-  defp escript do
-    [
-      main_module: Aoc2026.CLI,
-      name: "aoc"
-    ]
-  end
-
-  # The project deliberately has no dependencies: downloading uses OTP's
-  # :httpc/:ssl, so `mix test` and `mix escript.build` work offline.
+  # No dependencies: downloads use OTP's :httpc/:ssl, so nothing needs
+  # fetching and `mix test` works offline.
   defp deps, do: []
 end
