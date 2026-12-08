@@ -1,0 +1,5 @@
+/build/
+/.session
+/inputs/*.in
+/inputs/.aoc-*.tmp
+compile_commands.json

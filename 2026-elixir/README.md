@@ -96,6 +96,26 @@ run in `2026-elixir/` whichever directory Neovim was started in.
 | **AoC: Run Day (pick)** | `mix aoc <day> <part>` — asks for the day |
 | **AoC: Refresh Input (pick)** | `mix aoc <day> --refresh` |
 
+## Debugging in Neovim (nvim-dap)
+
+Debugging uses ElixirLS's `mix_task` debug adapter. Install it once with
+`:MasonInstall elixir-ls`.
+
+The project-local `.nvim.lua` is picked up by `exrc` when Neovim starts in
+`2026-elixir/`, or by the repo-root `.nvim.lua` when you open a `.ex`/`.exs`
+file under it. Trust it once with `:trust`.
+
+| Key / command | What it debugs |
+|---|---|
+| `<leader>dA` / `:AocDebug [day] [part]` | current day via `mix aoc` (both parts unless you pass `1` or `2`) |
+| `<leader>dT` | the test at the cursor, or the current day's test file from `lib/` |
+| `<leader>dc` | pick any of the launch configurations |
+
+Breakpoints work in both `lib/aoc2026/dayN.ex` and
+`test/aoc2026/dayN_test.exs`. The adapter interprets `Aoc2026*` modules (so
+test modules such as `Aoc2026.Day3Test` bind too) and preloads the test files
+before `mix test` runs.
+
 ## Layout
 
 ```

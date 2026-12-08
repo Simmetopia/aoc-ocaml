@@ -1,0 +1,142 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AoC: Build",
+      "type": "shell",
+      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && cmake --build build --parallel",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Run AoC Program",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["${input:day}"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: Fetch Input",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["fetch", "${input:day}"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: Test Day",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["test", "${input:day}"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: Test All Examples",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["test"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: Run All Cached Days",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["all"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: List Cached Inputs",
+      "type": "process",
+      "command": "${workspaceFolder}/build/aoc",
+      "args": ["list"],
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AoC: Run Current Day File",
+      "type": "shell",
+      "command": "\"${workspaceFolder}/build/aoc\" \"${fileBasenameNoExtension}\"",
+      "dependsOn": "AoC: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "pickString",
+      "description": "Advent of Code day",
+      "options": [
+        { "label": "Day 1", "value": "1" },
+        { "label": "Day 2", "value": "2" },
+        { "label": "Day 3", "value": "3" },
+        { "label": "Day 4", "value": "4" },
+        { "label": "Day 5", "value": "5" },
+        { "label": "Day 6", "value": "6" },
+        { "label": "Day 7", "value": "7" },
+        { "label": "Day 8", "value": "8" },
+        { "label": "Day 9", "value": "9" },
+        { "label": "Day 10", "value": "10" },
+        { "label": "Day 11", "value": "11" },
+        { "label": "Day 12", "value": "12" }
+      ],
+      "default": "1"
+    }
+  ]
+}

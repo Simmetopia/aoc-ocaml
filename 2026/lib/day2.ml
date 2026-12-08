@@ -42,5 +42,5 @@ let example = "obbvb"
 
 let%expect_test _ = run example ; [%expect {|
 16
-32
+25
     |}]

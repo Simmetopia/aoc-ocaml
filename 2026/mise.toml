@@ -1,5 +1,6 @@
 [tools]
 opam = "2.6.1"
+pi = "latest"
 
 [env]
 OPAMROOT = "{{config_root}}/.opam-root"

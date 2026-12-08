@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AoC: Debug Day (pick)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/aoc",
+      "args": ["${input:day}"],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "description": "Enable GDB pretty-printing",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "AoC: Build"
+    },
+    {
+      "name": "AoC: Debug Current Day File",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/aoc",
+      "args": ["${fileBasenameNoExtension}"],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        {
+          "description": "Enable GDB pretty-printing",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "AoC: Build"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "pickString",
+      "description": "Advent of Code day",
+      "options": [
+        { "label": "Day 1", "value": "1" },
+        { "label": "Day 2", "value": "2" },
+        { "label": "Day 3", "value": "3" },
+        { "label": "Day 4", "value": "4" },
+        { "label": "Day 5", "value": "5" },
+        { "label": "Day 6", "value": "6" },
+        { "label": "Day 7", "value": "7" },
+        { "label": "Day 8", "value": "8" },
+        { "label": "Day 9", "value": "9" },
+        { "label": "Day 10", "value": "10" },
+        { "label": "Day 11", "value": "11" },
+        { "label": "Day 12", "value": "12" }
+      ],
+      "default": "1"
+    }
+  ]
+}
